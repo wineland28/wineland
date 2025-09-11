@@ -193,12 +193,13 @@ sidebar {
   opacity: 0;
   transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
 }
+
 sidebar.active {
   visibility: visible;
   opacity: 1;
 }
 
-sidebar > div {
+sidebar>div {
   position: absolute;
   top: 0;
   right: 0;
@@ -217,7 +218,7 @@ sidebar > div {
   align-items: center;
 }
 
-sidebar.active > div {
+sidebar.active>div {
   transform: translateX(0);
 }
 
@@ -229,7 +230,8 @@ sidebar button {
   padding: 0px;
   margin: 0px;
 }
-sidebar > div .close {
+
+sidebar>div .close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -237,7 +239,7 @@ sidebar > div .close {
   height: 19px;
 }
 
-sidebar > div a {
+sidebar>div a {
   display: flex;
   text-decoration: none;
   color: #540b14;
@@ -251,16 +253,17 @@ sidebar > div a {
   align-items: center;
 }
 
-sidebar > div a img {
+sidebar>div a img {
   width: 22px;
   height: 22px;
 }
-sidebar > div a p {
+
+sidebar>div a p {
   margin: 0px;
   padding: 0px;
 }
 
-sidebar > div nav ul {
+sidebar>div nav ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -269,7 +272,7 @@ sidebar > div nav ul {
   gap: 0;
 }
 
-sidebar > div nav ul button {
+sidebar>div nav ul button {
   color: #540b14;
   font-family: Lato;
   font-size: 12px;
@@ -280,7 +283,7 @@ sidebar > div nav ul button {
   padding: 12px 0;
 }
 
-sidebar > div nav {
+sidebar>div nav {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -424,11 +427,9 @@ main section.hero .learn-more button {
   border-radius: inherit;
   transition: transform 0.8s cubic-bezier(0.4, -0.4, 0.21, 1.25);
   border-radius: 25px;
-  background: linear-gradient(
-    180deg,
-    rgba(251, 247, 244, 0.8) 0%,
-    rgba(149, 147, 145, 0.8) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(251, 247, 244, 0.8) 0%,
+      rgba(149, 147, 145, 0.8) 100%);
   transform: translateY(325px);
 }
 
@@ -537,6 +538,7 @@ main section.hero .learn-more button {
   top: 12px;
   height: calc(100% - 24px - 23.81%);
 }
+
 #products-list .product-item .details-container-background {
   transform: translateY(calc(100% - 23.81%));
 }
@@ -729,6 +731,7 @@ main section.hero .learn-more button {
 }
 
 @keyframes fabricDemoAnimation {
+
   0%,
   25%,
   100% {
@@ -752,10 +755,7 @@ main section.hero .learn-more button {
   }
 }
 
-#about-us
-  .factory-demo-container
-  .factory-demo-images-container
-  .text-container {
+#about-us .factory-demo-container .factory-demo-images-container .text-container {
   display: flex;
   max-width: 564px;
   width: 100%;
@@ -766,11 +766,7 @@ main section.hero .learn-more button {
   justify-content: flex-start;
 }
 
-#about-us
-  .factory-demo-container
-  .factory-demo-images-container
-  .text-container
-  p {
+#about-us .factory-demo-container .factory-demo-images-container .text-container p {
   margin: 0;
   padding: 0;
   color: #b6b5b1;
@@ -916,11 +912,11 @@ footer {
   background: #fbf7f4;
 }
 
-footer > div:first-of-type {
+footer>div:first-of-type {
   padding: 62px 144px 63px 69px;
 }
 
-footer > div {
+footer>div {
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -1012,13 +1008,13 @@ footer .copyright p {
     display: none;
   }
 
-  footer > div:first-of-type {
+  footer>div:first-of-type {
     padding: 48px;
     padding-bottom: 0;
     flex-direction: column;
   }
 
-  footer > div:first-of-type > img:first-of-type {
+  footer>div:first-of-type>img:first-of-type {
     width: 131.943px;
     height: 92px;
   }
@@ -1092,8 +1088,7 @@ footer .copyright p {
     display: none;
   }
 
-  footer {
-  }
+  footer {}
 }
 
 @media screen and (max-width: 768px) {
@@ -1149,6 +1144,7 @@ footer .copyright p {
     font-size: 12px;
     margin-bottom: 12px;
   }
+
   #about-us .about-us-container {
     padding: 0 16px;
     gap: 4px;
@@ -1164,19 +1160,15 @@ footer .copyright p {
     gap: 16px;
     margin-bottom: 0px;
   }
-  #about-us
-    .factory-demo-container
-    .factory-demo-images-container
-    .text-container
-    p {
+
+  #about-us .factory-demo-container .factory-demo-images-container .text-container p {
     font-size: 12px;
   }
-  #about-us
-    .factory-demo-container
-    .factory-demo-images-container
-    .text-container {
+
+  #about-us .factory-demo-container .factory-demo-images-container .text-container {
     gap: 12px;
   }
+
   #contact {
     padding: 0px 16px;
     box-sizing: border-box;
@@ -1204,6 +1196,7 @@ footer .copyright p {
     font-size: 24px;
     margin-bottom: 24px;
   }
+
   #contact .contact-container .contact-data-container .mail {
     margin-bottom: 16px;
   }
@@ -1212,6 +1205,7 @@ footer .copyright p {
   #contact .contact-container .contact-data-container .phone {
     font-size: 12px;
   }
+
   #contact .contact-container .contact-data-container .mail::before,
   #contact .contact-container .contact-data-container .phone::before {
     width: 24px;
@@ -1222,12 +1216,15 @@ footer .copyright p {
   #contact .contact-container {
     margin-bottom: 24px;
   }
+
   #contact .stick.second {
     margin-bottom: 48px;
   }
+
   footer .copyright {
     padding: 16px;
   }
+
   footer .copyright p {
     font-size: 12px;
   }
@@ -1256,6 +1253,7 @@ footer .copyright p {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   #products #filters::-webkit-scrollbar {
     display: none;
   }
@@ -1266,14 +1264,17 @@ footer .copyright p {
     flex-direction: column;
     align-items: center;
   }
+
   #about-us .about-us-container::before,
   #about-us .about-us-container::after {
     content: none;
   }
+
   #about-us h2 {
     position: relative;
     padding: 0 16px;
   }
+
   #about-us h2:before,
   #about-us h2:after {
     content: "";
@@ -1316,4 +1317,63 @@ footer .copyright p {
 .call-us a p {
   margin: 0;
   padding: 0;
+}
+
+
+#about-us .norway-certificate-container,
+#about-us .wine-certificates-container {
+  display: flex;
+  gap: 16px;
+  margin: 0px 144px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#about-us .wine-certificates-title {
+  margin-top: 32px;
+}
+
+#about-us .norway-certificate-container .wine-certificates-title {
+  margin-bottom: 0px;
+}
+
+#about-us .wine-certificates-title::before,
+#about-us .wine-certificates-title::after {
+  content: unset;
+}
+
+#about-us .wine-certificates-container .wine-certificates-item {
+  max-width: 240px;
+}
+
+#about-us .norway-certificate-container {
+  margin: 0px 144px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#about-us .norway-certificate-container iframe {
+  aspect-ratio:  3508 / 2480;
+}
+
+#pdf-container {
+  max-width: 100%;
+}
+
+#pdf-container canvas {
+  width: min(100%, 892px);
+}
+
+
+@media screen and (max-width: 800px) {
+
+  #about-us .norway-certificate-container,
+  #about-us .wine-certificates-container {
+    margin: 0px 16px;
+    margin-top: 32px;
+    gap: 8px;
+  }
+
 }

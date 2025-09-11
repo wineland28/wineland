@@ -309,3 +309,28 @@ function renderPagination(totalItems) {
     });
   });
 }
+
+
+const url = "/img/certificates/norway-certificate.pdf";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+pdfjsLib.getDocument(url).promise.then(pdf => {
+  pdf.getPage(1).then(page => {
+    const scale = 1.5;
+    const viewport = page.getViewport({ scale });
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    document.getElementById("pdf-container").appendChild(canvas);
+
+    page.render({
+      canvasContext: context,
+      viewport
+    });
+  });
+});
