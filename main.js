@@ -311,7 +311,7 @@ function renderPagination(totalItems) {
 }
 
 
-const url = "/img/certificates/norway-certificate.pdf";
+const url = "./img/certificates/norway-certificate.pdf";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";

@@ -199,7 +199,7 @@ sidebar.active {
   opacity: 1;
 }
 
-sidebar>div {
+sidebar > div {
   position: absolute;
   top: 0;
   right: 0;
@@ -218,7 +218,7 @@ sidebar>div {
   align-items: center;
 }
 
-sidebar.active>div {
+sidebar.active > div {
   transform: translateX(0);
 }
 
@@ -231,7 +231,7 @@ sidebar button {
   margin: 0px;
 }
 
-sidebar>div .close {
+sidebar > div .close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -239,7 +239,7 @@ sidebar>div .close {
   height: 19px;
 }
 
-sidebar>div a {
+sidebar > div a {
   display: flex;
   text-decoration: none;
   color: #540b14;
@@ -253,17 +253,17 @@ sidebar>div a {
   align-items: center;
 }
 
-sidebar>div a img {
+sidebar > div a img {
   width: 22px;
   height: 22px;
 }
 
-sidebar>div a p {
+sidebar > div a p {
   margin: 0px;
   padding: 0px;
 }
 
-sidebar>div nav ul {
+sidebar > div nav ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -272,7 +272,7 @@ sidebar>div nav ul {
   gap: 0;
 }
 
-sidebar>div nav ul button {
+sidebar > div nav ul button {
   color: #540b14;
   font-family: Lato;
   font-size: 12px;
@@ -283,7 +283,7 @@ sidebar>div nav ul button {
   padding: 12px 0;
 }
 
-sidebar>div nav {
+sidebar > div nav {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -427,9 +427,11 @@ main section.hero .learn-more button {
   border-radius: inherit;
   transition: transform 0.8s cubic-bezier(0.4, -0.4, 0.21, 1.25);
   border-radius: 25px;
-  background: linear-gradient(180deg,
-      rgba(251, 247, 244, 0.8) 0%,
-      rgba(149, 147, 145, 0.8) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(251, 247, 244, 0.8) 0%,
+    rgba(149, 147, 145, 0.8) 100%
+  );
   transform: translateY(325px);
 }
 
@@ -703,7 +705,7 @@ main section.hero .learn-more button {
   width: 100%;
   padding: 0px 144px;
   box-sizing: border-box;
-  margin-bottom: 129px;
+  margin-bottom: 80px;
 }
 
 #about-us .factory-demo-container .factory-demo-images img {
@@ -731,7 +733,6 @@ main section.hero .learn-more button {
 }
 
 @keyframes fabricDemoAnimation {
-
   0%,
   25%,
   100% {
@@ -755,7 +756,10 @@ main section.hero .learn-more button {
   }
 }
 
-#about-us .factory-demo-container .factory-demo-images-container .text-container {
+#about-us
+  .factory-demo-container
+  .factory-demo-images-container
+  .text-container {
   display: flex;
   max-width: 564px;
   width: 100%;
@@ -766,7 +770,11 @@ main section.hero .learn-more button {
   justify-content: flex-start;
 }
 
-#about-us .factory-demo-container .factory-demo-images-container .text-container p {
+#about-us
+  .factory-demo-container
+  .factory-demo-images-container
+  .text-container
+  p {
   margin: 0;
   padding: 0;
   color: #b6b5b1;
@@ -912,11 +920,11 @@ footer {
   background: #fbf7f4;
 }
 
-footer>div:first-of-type {
+footer > div:first-of-type {
   padding: 62px 144px 63px 69px;
 }
 
-footer>div {
+footer > div {
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -994,6 +1002,57 @@ footer .copyright p {
   text-align: center;
 }
 
+#about-us .factory-demo-container .china-visit-container {
+  display: flex;
+
+  align-items: center;
+
+  gap: 122px;
+
+  width: 100%;
+
+  padding: 0px 144px;
+
+  box-sizing: border-box;
+
+  margin-bottom: 80px;
+
+  gap: 24px;
+
+  img {
+    border-radius: 20px;
+
+    overflow: hidden;
+  }
+
+  p {
+    color: #b6b5b1;
+
+    font-family: Lato;
+
+    font-size: 18px;
+
+    font-style: normal;
+
+    font-weight: 400;
+
+    text-align: center;
+  }
+
+  .china-visit-container-inner {
+    width: 100%;
+
+    > img {
+      width: 100%;
+    }
+  }
+
+  > img {
+    width: 50%;
+  }
+}
+
+
 @media screen and (max-width: 1080px) {
   header .burger-menu {
     display: block;
@@ -1008,13 +1067,13 @@ footer .copyright p {
     display: none;
   }
 
-  footer>div:first-of-type {
+  footer > div:first-of-type {
     padding: 48px;
     padding-bottom: 0;
     flex-direction: column;
   }
 
-  footer>div:first-of-type>img:first-of-type {
+  footer > div:first-of-type > img:first-of-type {
     width: 131.943px;
     height: 92px;
   }
@@ -1030,6 +1089,21 @@ footer .copyright p {
   footer .call-us {
     display: none;
   }
+
+  
+.china-visit-container {
+  flex-direction: column-reverse;
+
+  .china-visit-container-inner {
+    display: flex;
+
+    flex-direction: column-reverse;
+
+    p {
+      margin-top: 0;
+    }
+  }
+}
 }
 
 @media screen and (max-width: 1366px) {
@@ -1088,7 +1162,8 @@ footer .copyright p {
     display: none;
   }
 
-  footer {}
+  footer {
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -1158,14 +1233,37 @@ footer .copyright p {
   #about-us .factory-demo-container .factory-demo-images-container {
     padding: 0 16px;
     gap: 16px;
-    margin-bottom: 0px;
+    margin-bottom: 30px;
   }
 
-  #about-us .factory-demo-container .factory-demo-images-container .text-container p {
+  #about-us .factory-demo-container .china-visit-container {
+    padding: 0 16px;
+
+    gap: 16px;
+
+    margin-bottom: 30px;
+  }
+
+  #about-us
+    .factory-demo-container
+    .factory-demo-images-container
+    .text-container
+    p {
     font-size: 12px;
   }
 
-  #about-us .factory-demo-container .factory-demo-images-container .text-container {
+  #about-us
+    .factory-demo-container
+    .china-visit-container
+    .china-visit-container-inner
+    p {
+    font-size: 12px;
+  }
+
+  #about-us
+    .factory-demo-container
+    .factory-demo-images-container
+    .text-container {
     gap: 12px;
   }
 
@@ -1319,7 +1417,6 @@ footer .copyright p {
   padding: 0;
 }
 
-
 #about-us .norway-certificate-container,
 #about-us .wine-certificates-container {
   display: flex;
@@ -1355,7 +1452,7 @@ footer .copyright p {
 }
 
 #about-us .norway-certificate-container iframe {
-  aspect-ratio:  3508 / 2480;
+  aspect-ratio: 3508 / 2480;
 }
 
 #pdf-container {
@@ -1366,14 +1463,11 @@ footer .copyright p {
   width: min(100%, 892px);
 }
 
-
 @media screen and (max-width: 800px) {
-
   #about-us .norway-certificate-container,
   #about-us .wine-certificates-container {
     margin: 0px 16px;
     margin-top: 32px;
     gap: 8px;
   }
-
 }
