@@ -72,7 +72,7 @@ const itemsList = [
     id: "4",
   },
   {
-    name: "tsinandali",
+    name: "Tsinandali",
     tags: ["vine"],
     type: "White dry",
     alcPercent: "11.5",
@@ -126,7 +126,7 @@ const itemsList = [
     id: "10",
   },
   {
-    name: "aladasturi qvevri",
+    name: "Aladasturi Qvevri",
     tags: ["kvevry-vine"],
     type: "Red dry",
     alcPercent: "12.5",
@@ -138,9 +138,9 @@ const itemsList = [
 
 const filter = [
   { name: "All", tag: "all" },
-  { name: "vine", tag: "vine" },
-  { name: "kvevri vine", tag: "kvevry-vine" },
-  { name: "brandy", tag: "brandy" },
+  { name: "Wine", tag: "vine" },
+  { name: "Qvevri Wine", tag: "kvevry-vine" },
+  { name: "Brandy", tag: "brandy" },
 ];
 
 let activeFilter = "all";
@@ -151,7 +151,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   filterItems();
   handleClicks();
+  ensureVideosPlay();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });
+
+/* Cover + about videos: muted, looping, inline. Some browsers (iOS low-power mode,
+   data saver) can refuse autoplay; retry on first interaction so there is never a play button. */
+function ensureVideosPlay() {
+  const videos = document.querySelectorAll("video");
+  const tryPlay = () =>
+    videos.forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  tryPlay();
+  ["touchstart", "click", "scroll"].forEach((ev) =>
+    window.addEventListener(ev, tryPlay, { once: true, passive: true })
+  );
+}
 
 function initFilters() {
   const filtersContainer = document.querySelector("#filters");
@@ -194,22 +215,21 @@ function renderItems() {
   const html = paginatedItems
     .map((item) => {
       return `
-        <div class="product-item">
-          <img src="img/itemsimages/${item.id}.png" alt="${item.name}" />
+        <div class="product-item" tabindex="0">
+          <img src="img/products/${item.id}.webp" alt="${item.name}" loading="lazy" />
+          <div class="details-container-background"></div>
           <div class="details-container-1">
               <h3>${item.name}</h3>
               <span class="tags">
                   <p>${item.type}</p>
-                  <p>Alcohol: ${item.alcPercent}%</p>
+                  <p>Alcohol: ${item.alcPercent.trim()}%</p>
               </span>
-          </div>
-          <div class="details-container-background">
           </div>
           <div class="details-container-2">
               <h3>${item.name}</h3>
               <span class="tags">
                   <p>${item.type}</p>
-                  <p>Alcohol: ${item.alcPercent}%</p>
+                  <p>Alcohol: ${item.alcPercent.trim()}%</p>
               </span>
               <p class="description">${item.description}</p>
           </div>
@@ -230,13 +250,11 @@ function scrollToSection(sectionId) {
 }
 
 function handleClicks() {
-  const scrollButtons = document.querySelectorAll(".scroll-to");
-
-  scrollButtons.forEach((button) => {
+  document.querySelectorAll(".scroll-to").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
-      const targetId = button.getAttribute("data-target");
-      scrollToSection(targetId);
+      scrollToSection(button.getAttribute("data-target"));
+      closeSidebar();
     });
   });
 
@@ -244,26 +262,26 @@ function handleClicks() {
   const sidebar = document.querySelector("#sidebar");
 
   burgerMenu.addEventListener("click", () => {
-    sidebar.classList.toggle("active");
+    const open = sidebar.classList.toggle("active");
+    burgerMenu.setAttribute("aria-expanded", String(open));
+    sidebar.setAttribute("aria-hidden", String(!open));
   });
   sidebar.addEventListener("click", (event) => {
-    if (event.target === sidebar) {
-      sidebar.classList.remove("active");
-    }
+    if (event.target === sidebar) closeSidebar();
   });
+  document.querySelector("#sidebar .close").addEventListener("click", closeSidebar);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSidebar();
+  });
+}
 
-  document.querySelectorAll("sidebar .scroll-to").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      const targetId = button.getAttribute("data-target");
-      scrollToSection(targetId);
-      sidebar.classList.remove("active");
-    });
-  });
-
-  document.querySelector(".close").addEventListener("click", () => {
-    sidebar.classList.remove("active");
-  });
+function closeSidebar() {
+  const sidebar = document.querySelector("#sidebar");
+  const burgerMenu = document.querySelector(".burger-menu");
+  if (!sidebar) return;
+  sidebar.classList.remove("active");
+  sidebar.setAttribute("aria-hidden", "true");
+  if (burgerMenu) burgerMenu.setAttribute("aria-expanded", "false");
 }
 
 function renderPagination(totalItems) {
@@ -279,10 +297,10 @@ function renderPagination(totalItems) {
 
   html += `<li><button class="page-button${
     currentPage === 1 ? " disabled" : ""
-  }" data-page="${currentPage === 1 ? 1 : currentPage - 1}"> 
+  }" data-page="${currentPage === 1 ? 1 : currentPage - 1}" aria-label="Previous page">
     <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
-      <path d="M5 1L1 5L5 9" stroke="#B4B1AE" stroke-linecap="round"/>
-    </svg> 
+      <path d="M5 1L1 5L5 9" stroke="#F9F3E5" stroke-linecap="round"/>
+    </svg>
   </button></li>`;
 
   for (let i = 1; i <= totalPages; i++) {
@@ -293,10 +311,10 @@ function renderPagination(totalItems) {
 
   html += `<li><button class="page-button${
     currentPage === totalPages ? " disabled" : ""
-  }" data-page="${currentPage === totalPages ? totalPages : currentPage + 1}"> 
+  }" data-page="${currentPage === totalPages ? totalPages : currentPage + 1}" aria-label="Next page">
     <svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
-      <path d="M1 1L5 5L1 9" stroke="#B4B1AE" stroke-linecap="round"/>
-    </svg> 
+      <path d="M1 1L5 5L1 9" stroke="#F9F3E5" stroke-linecap="round"/>
+    </svg>
   </button></li>`;
 
   html += "</ul>";
@@ -309,28 +327,3 @@ function renderPagination(totalItems) {
     });
   });
 }
-
-
-const url = "./img/certificates/norway-certificate.pdf";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-pdfjsLib.getDocument(url).promise.then(pdf => {
-  pdf.getPage(1).then(page => {
-    const scale = 1.5;
-    const viewport = page.getViewport({ scale });
-
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d");
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    document.getElementById("pdf-container").appendChild(canvas);
-
-    page.render({
-      canvasContext: context,
-      viewport
-    });
-  });
-});
