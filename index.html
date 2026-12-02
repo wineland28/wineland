@@ -3,101 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="/img/icon.svg" />
+    <meta name="description" content="WineLand – Georgian wine and brandy from Kakheti, the birthplace of wine." />
+    <meta name="theme-color" content="#3A000C" />
+    <link rel="icon" type="image/svg+xml" href="img/icon.svg" />
     <title>WineLand</title>
-
-    <link rel="stylesheet" href="main.css" />
-
-    <!-- Google Fonts -->
+    <link rel="preload" href="fonts/ahellya.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=League+Gothic&family=Luckiest+Guy&family=Noto+Sans+Georgian:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=League+Gothic&family=Luckiest+Guy&family=Noto+Sans+Georgian:wght@100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="main.css" />
   </head>
 
   <body>
-    <header>
-      <a href="/" class="logo-link">
-        <img class="logo" src="img/logo.svg" alt="Wine Land Logo" />
+    <header class="site-header">
+      <a href="./" class="logo-link" aria-label="WineLand home">
+        <img class="logo logo-desktop" src="img/logo-cream.png" alt="WineLand" width="724" height="212" />
+        <img class="logo logo-mobile" src="img/logo-grape-small.png" alt="WineLand" width="695" height="235" />
       </a>
-      <nav>
+      <nav class="main-nav" aria-label="Main">
         <ul>
-          <li>
-            <button class="scroll-to" data-target="products">products</button>
-          </li>
-          <li>
-            <button class="scroll-to" data-target="about-us">About Us</button>
-          </li>
-          <li>
-            <button class="scroll-to" data-target="contact">Contact</button>
-          </li>
+          <li><button class="scroll-to" data-target="products">Products</button></li>
+          <li><button class="scroll-to" data-target="about-us">About us</button></li>
+          <li><button class="scroll-to" data-target="contact">Contact</button></li>
         </ul>
       </nav>
-      <div class="call-us">
-        <a href="tel:+995599390092"
-          ><img src="img/phone.svg" alt="Phone" />
-          <p>CALL US</p>
-        </a>
-      </div>
-      <button class="burger-menu">
-        <img src="img/burger.svg" alt="Menu" />
+      <a class="call-us" href="tel:+995599390092">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5 9 3l1.8 4.3-2 1.6a12 12 0 0 0 6.3 6.3l1.6-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10 19 5 14 4.6 6.1a2.5 2.5 0 0 1 2-2.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        <span>Call us</span>
+      </a>
+      <button class="burger-menu" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </header>
-    <sidebar id="sidebar">
-      <div>
-        <button class="close">
-          <img src="img/navbare-close-icon.svg" alt="Close" />
-        </button>
-        <nav>
+
+    <aside id="sidebar" aria-hidden="true">
+      <div class="sidebar-panel">
+        <button class="close" aria-label="Close menu">&times;</button>
+        <nav aria-label="Mobile">
           <ul>
-            <li>
-              <button class="scroll-to" data-target="products">Products</button>
-            </li>
-            <li>
-              <button class="scroll-to" data-target="about-us">About Us</button>
-            </li>
-            <li>
-              <button class="scroll-to" data-target="contact">Contact</button>
-            </li>
+            <li><button class="scroll-to" data-target="products">Products</button></li>
+            <li><button class="scroll-to" data-target="about-us">About us</button></li>
+            <li><button class="scroll-to" data-target="contact">Contact</button></li>
           </ul>
         </nav>
-        <a href="tel:+995599390092">
-          <img src="img/phone.svg" alt="Phone" />
-          <p>call us</p>
-        </a>
+        <a class="sidebar-call" href="tel:+995599390092">Call us</a>
       </div>
-    </sidebar>
+    </aside>
+
     <main>
-      <section class="hero">
-        <div class="background">
-          <img src="img/hero-bg.svg" alt="Hero Background" />
-        </div>
-        <div class="wine-demo"></div>
-        <div class="hero-text">
-          <h1>WINE LAND</h1>
-          <h3>
-            “The secret of the success of our wine is the richness of flavor,
-            saturated bouquet of aromas, wide selection and high quality of the
-            product.”
-          </h3>
-          <img src="img/hero-decoration.svg" alt="Hero Decoration" />
-        </div>
-        <div class="learn-more">
-          Learn more about us<button class="scroll-to" data-target="about-us">
-            <img src="img/scroll-arrow.svg" alt="Arrow" />
-          </button>
-        </div>
+      <!-- 1. Cover: Aladasturi pour, WineLand / From the birthplace of wine is part of the video -->
+      <section class="hero" id="top" aria-label="WineLand – From the birthplace of wine">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          poster="video/cover_poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="video/wineland_cover_mobile.mp4" type="video/mp4" media="(max-width: 800px)" />
+          <source src="video/wineland_cover.mp4" type="video/mp4" />
+        </video>
+        <h1 class="visually-hidden">WineLand – From the birthplace of wine</h1>
       </section>
-      <section id="products">
-        <h2>Products</h2>
+
+      <!-- 2. Products (dark) -->
+      <section id="products" class="dark">
+        <h2 class="section-title">Products</h2>
         <div class="products-container">
           <div id="filters"></div>
           <div class="products-inner-container">
@@ -106,219 +83,120 @@
           </div>
         </div>
       </section>
-      <section id="about-us">
-        <div class="about-us">
-          <div class="about-us-temp">
-            <h2>About us</h2>
-            <div class="about-us-container">
-              <div class="about-us-text first">
-                <p>
-                  Georgia is considered one of the oldest wine-producing
-                  countries in the world, with a winemaking history dating back
-                  over 8,000 years. Georgian winemaking is deeply intertwined
-                  with the country's culture, religion, and hospitality,
-                  producing unique natural wines with distinct aromas and rich
-                  character. With over 500 indigenous grape varieties, Georgia
-                  continues to be a vital and unique region in the global wine
-                  world.
-                </p>
-                <p>
-                  Viticulture - is an art, in which Georgian people have been
-                  training for many centuries. All the year round Georgians are
-                  taking care of vine as if it were their daughter, putting
-                  their heart and soul in it, till the autumn season of "Rtveli"
-                  when the juicy and flavorful grapes are collected.
-                </p>
-              </div>
-              <div class="about-us-text second">
-                <p>
-                  Cradle of Georgian wine culture is Kakheti region. There,
-                  along the river of Alazani is stretched the Alazany valley,
-                  the place where such varieties Georgian grapes as
-                  Kindzmarauli, Akhasheni, Tsinandali and Mukuzani are being
-                  grown. The climate of the Alazany valley is ideal for growing
-                  grapes. And it is here, in Kakheti, in the villages of Sabue
-                  and Eniseli where the plants of our company are situated.
-                </p>
-                <p>
-                  Nowadays “Wine Land” offers  dry, semi-dry and semi-sweet red
-                  and white wines from of such grape varieties as: Saperavi,
-                  Rkatsiteli, Mtsvane and Ojaleshi. Our company is pouring as
-                  table wines so the wines controlled according to the place of
-                  their origin, grown in the strictly defined zones of Georgia,
-                  such as Mukuzani, Kindzmarauli , Khvanchkara , Tsinandali,
-                  Ojaleshi and Akhasheni.
-                </p>
-              </div>
-            </div>
+
+      <!-- 3. About us (cream) -->
+      <section id="about-us" class="cream">
+        <h2 class="section-title">About us</h2>
+        <div class="about-media">
+          <video class="about-video" autoplay muted loop playsinline preload="metadata" poster="video/about_poster.jpg" aria-hidden="true" disablepictureinpicture>
+            <source src="video/about_vineyard.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="about-text">
+          <div class="col">
+            <p>Georgia is considered one of the oldest wine-producing countries in the world, with a winemaking history dating back over 8,000 years. Georgian winemaking is deeply intertwined with the country’s culture, religion and hospitality, producing unique natural wines with distinct aromas and rich character. With over 500 indigenous grape varieties, Georgia continues to be a vital and unique region in the global wine world.</p>
+            <p>Viticulture is an art that the Georgian people have practiced for many centuries. All year round, Georgians care for the vine as if it were their daughter, putting their heart and soul into it until the autumn harvest, “Rtveli”, when the juicy and flavorful grapes are gathered.</p>
           </div>
-        </div>
-        <h2 class="wine-certificates-title">Our Rewards</h2>
-        <div class="wine-certificates-container">
-          <a href="img/certificates/2.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/2.jpg"
-              alt="wine certificate"
-          /></a>
-          <a href="img/certificates/5.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/5.jpg"
-              alt="wine certificate"
-          /></a>
-          <a href="img/certificates/6.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/6.jpg"
-              alt="wine certificate"
-          /></a>
-          <a href="img/certificates/1.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/1.jpg"
-              alt="wine certificate"
-          /></a>
-          <a href="img/certificates/3.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/3.jpg"
-              alt="wine certificate"
-          /></a>
-          <a href="img/certificates/4.jpg" target="_blank"
-            ><img
-              class="wine-certificates-item"
-              src="img/certificates/4.jpg"
-              alt="wine certificate"
-          /></a>
-        </div>
-
-        <div class="norway-certificate-container">
-          <h2 class="wine-certificates-title">Norway Certificate</h2>
-          <a href="./img/certificates/norway-certificate.pdf" target="_blank">
-            <div id="pdf-container"></div>
-          </a>
-        </div>
-
-        <div class="factory-demo-container">
-          <img
-            class="factory-decoration"
-            src="img/factory-decoration.svg"
-            alt="Wine land logo"
-          />
-          <div class="factory-demo-images-container">
-            <div class="factory-demo-images">
-              <img
-                class="first"
-                src="img/factory/1.jpg"
-                alt="Wine Land Factory Demo"
-              />
-              <img
-                class="second"
-                src="img/factory/2.jpg"
-                alt="Wine Land Factory Demo"
-              />
-              <img
-                class="third"
-                src="img/factory/3.jpg"
-                alt="Wine Land Factory Demo"
-              />
-            </div>
-            <div class="text-container">
-              <p>
-                the factory restored the two hundred year old cellar, where
-                there are 120 unique "kvevri." Some wines require special
-                ageing. For example, the Mukuzani wine is aged in large oak
-                barrels. They give the wine a unique noble odor and some new
-                notes in flavor.
-              </p>
-              <p>
-                Our wine has great demand among consumers and is regularly
-                exported to Norway, Germany, United States and Sweden.
-              </p>
-              <p>
-                Our company also produces western Georgian sorts of grapes, for
-                example: Aladasturi, Cicqa, Colikauri, Krakhuna, Otskhanuri and
-                Ojaleshi.
-              </p>
-              <p>
-                factory allows to process up to 2,500 tons of grapes. And a new
-                modern Italian production line can fill up to 3000 bottles per
-                hour. New technologies make it possible to increase the
-                efficiency of labor and familiarize higher number of consumers
-                around the globe with the traditional Georgian wine and cognac
-                products.
-              </p>
-            </div>
-          </div>
-          <h2 class="wine-certificates-title">China Exhibition</h2>
-          <div class="china-visit-container">
-            <div class="china-visit-container-inner">
-              <img src="img/image-temp-001.jpeg" />
-
-              <p>
-                Next door, at the Wineland booth, the wines are sweet and
-                refreshing — very suitable for women. This is Giorgi from
-                Georgia's first visit to China. He even registered on WeChat and
-                connected with Chinese business partners. Their family has been
-                running their winery for many years. This time, he came together
-                with his father, hoping to open up the Chinese market. Just as
-                we were talking, a livestream e-commerce boss from Henan came
-                over with his team. This boss owns an online store with nearly
-                one million followers, specializing in selling red wine. He said
-                that more and more young people now like drinking sweet wines.
-                He tasted many wines on-site today, but said this one was his
-                favorite, and he plans to bring his partners back later for
-                another tasting
-              </p>
-            </div>
-
-            <img class="china-visit-image-2" src="img/image-temp-002.jpeg" />
+          <div class="col">
+            <p>The cradle of Georgian wine culture is the Kakheti region. There, along the Alazani River, stretches the Alazani Valley, where Georgian wines such as Kindzmarauli, Akhasheni, Tsinandali and Mukuzani are produced. The climate of the Alazani Valley is ideal for growing grapes. It is here, in Kakheti, in the villages of Sabue and Eniseli, that our company’s facilities are located.</p>
+            <p>Today, Wineland offers dry, semi-dry and semi-sweet red and white wines made from grape varieties such as Saperavi, Rkatsiteli, Mtsvane and Ojaleshi. We produce both table wines and appellation-controlled wines from strictly defined zones of Georgia, such as Mukuzani, Kindzmarauli, Khvanchkara, Tsinandali, Ojaleshi and Akhasheni.</p>
           </div>
         </div>
       </section>
-      <section id="contact">
-        <div class="stick"></div>
-        <h2>Contact us</h2>
-        <div class="contact-container">
-          <div class="contact-data-container">
-            <p class="role">Export Manager</p>
-            <p class="name">Giorgi Tskhelishvili</p>
-            <a href="mailto:tskhelishviliguram@gmail.com" class="mail"
-              >tskhelishviliguram@gmail.com</a
-            >
-            <a href="tel:+995599417700" class="phone">+995 599 41 77 00</a>
+
+      <!-- 4. Our Awards (dark) -->
+      <section id="awards" class="dark">
+        <h2 class="section-title">Our Awards</h2>
+        <div class="awards-grid">
+          <a href="img/certificates/2.jpg" target="_blank" rel="noopener"><img src="img/certificates/2.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+          <a href="img/certificates/5.jpg" target="_blank" rel="noopener"><img src="img/certificates/5.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+          <a href="img/certificates/6.jpg" target="_blank" rel="noopener"><img src="img/certificates/6.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+          <a href="img/certificates/1.jpg" target="_blank" rel="noopener"><img src="img/certificates/1.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+          <a href="img/certificates/3.jpg" target="_blank" rel="noopener"><img src="img/certificates/3.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+          <a href="img/certificates/4.jpg" target="_blank" rel="noopener"><img src="img/certificates/4.jpg" alt="Mundus Vini award certificate" loading="lazy" /></a>
+        </div>
+      </section>
+
+      <!-- 5. Norway Certificate (cream) -->
+      <section id="norway" class="cream">
+        <h2 class="section-title">Norway Certificate</h2>
+        <a class="norway-cert" href="img/norway-certificate.pdf" target="_blank" rel="noopener">
+          <img src="img/norway-certificate.jpg" alt="Vinmonopolet tender protocol – Wineland Aladasturi, Norway" width="662" height="936" loading="lazy" />
+        </a>
+      </section>
+
+      <!-- 6. Factory (cream) -->
+      <section id="factory" class="cream">
+        <div class="factory-photos">
+          <img src="img/factory/1.jpg" alt="Wineland factory – steel tanks" loading="lazy" />
+          <img src="img/factory/2.jpg" alt="Wineland factory – tank hall" loading="lazy" />
+          <img src="img/factory/3.jpg" alt="Wineland factory – fermentation tanks" loading="lazy" />
+        </div>
+        <div class="factory-text">
+          <p>The factory restored the two-hundred-year-old cellar, where there are 120 unique “kvevri”. Some wines require special ageing. For example, the Mukuzani wine is aged in large oak barrels. They give the wine a unique noble odor and some new notes in flavor.</p>
+          <p>Our wine is in great demand among consumers and is regularly exported to Norway, Germany, the United States and Sweden.</p>
+          <p>Our company also produces western Georgian grape varieties, for example: Aladasturi, Tsitska, Tsolikauri, Krakhuna, Otskhanuri and Ojaleshi.</p>
+          <p>The factory can process up to 2,500 tons of grapes. A new modern Italian production line can fill up to 3,000 bottles per hour.</p>
+        </div>
+      </section>
+
+      <!-- 7. China Exhibition (dark) -->
+      <section id="china" class="dark">
+        <h2 class="section-title">China Exhibition</h2>
+        <div class="china-photos">
+          <img class="china-main" src="img/china/exhibition.jpg" alt="Wineland at the China exhibition" loading="lazy" />
+          <img class="china-article" src="img/china/article.jpg" alt="Chinese media article about Wineland" loading="lazy" />
+        </div>
+        <div class="china-text">
+          <p>The Wineland wines received outstanding recognition at the China exhibition and were acknowledged as one of the distinguished wines on the Chinese market. Giorgi and Guka represented Wineland on this visit from Georgia to China, where they established contacts with Chinese business partners. Their family has been producing wine for many years, and they came to explore opportunities in the Chinese market.</p>
+          <p>During the exhibition, a leading livestream e-commerce entrepreneur from Henan visited the booth with his team. He operates an online store with nearly one million followers, specializing in red wine. He noted that a growing number of young consumers are drawn to sweet wines. After tasting a wide range of wines, he said Wineland was his favorite and expressed his intention to return with his partners for a further tasting.</p>
+        </div>
+      </section>
+
+      <!-- 8. Contact (cream) – business card -->
+      <section id="contact" class="cream">
+        <h2 class="section-title">Contact us</h2>
+        <div class="business-card">
+          <div class="card-inner">
+            <div class="card-logo">
+              <img src="img/logo-wine.png" alt="WineLand" width="724" height="212" loading="lazy" />
+            </div>
+            <div class="card-divider" aria-hidden="true"></div>
+            <div class="card-details">
+              <p class="name">Guram<br />Tskhelishvili</p>
+              <p class="role">Export Manager</p>
+              <span class="rule" aria-hidden="true"></span>
+              <a class="line" href="mailto:tskhelishviliguram@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+                <span>tskhelishviliguram@gmail.com</span>
+              </a>
+              <a class="line" href="tel:+995599417700">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.8 4.3-2 1.6a12 12 0 0 0 6.3 6.3l1.6-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10 19 5 14 4.6 6.1a2.5 2.5 0 0 1 2-2.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                <span>+995 599 41 77 00</span>
+              </a>
+            </div>
           </div>
         </div>
-        <div class="stick second"></div>
       </section>
     </main>
-    <footer>
-      <div>
-        <img src="img/full-logo.svg" alt="Wine Land Logo" />
-        <nav>
+
+    <!-- 9. Footer (dark) -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <img class="footer-logo" src="img/logo-cream.png" alt="WineLand" width="724" height="212" loading="lazy" />
+        <nav aria-label="Footer">
           <ul>
-            <li>
-              <button class="scroll-to" data-target="products">Products</button>
-            </li>
-            <li>
-              <button class="scroll-to" data-target="about-us">About Us</button>
-            </li>
-            <li>
-              <button class="scroll-to" data-target="contact">Contact</button>
-            </li>
+            <li><button class="scroll-to" data-target="products">Products</button></li>
+            <li><button class="scroll-to" data-target="about-us">About us</button></li>
+            <li><button class="scroll-to" data-target="contact">Contact</button></li>
           </ul>
         </nav>
-        <div class="call-us">
-          <a href="tel:+995599390092"
-            ><img src="img/phone.svg" alt="Facebook" />
-            <p>CALL US</p>
-          </a>
-        </div>
+        <a class="call-us" href="tel:+995599390092">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5 9 3l1.8 4.3-2 1.6a12 12 0 0 0 6.3 6.3l1.6-2L21 15l-.5 2.4a2.5 2.5 0 0 1-2.6 2C10 19 5 14 4.6 6.1a2.5 2.5 0 0 1 2-2.6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          <span>Call us</span>
+        </a>
       </div>
-      <div class="copyright">
-        <p>© Wine land 2025</p>
-      </div>
+      <div class="copyright"><p>© Wineland <span id="year">2026</span></p></div>
     </footer>
     <script src="main.js"></script>
   </body>
